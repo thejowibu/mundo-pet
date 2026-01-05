@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mundo Pet - Agendamento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header>
+      <div class="logo">
+        <img src="./src/assets/icons/logo.svg" alt="Logo Mundo Pet">
+        <h1>Mundo Pet</h1>
+      </div>
+      <div class="profile">
+        <img src="https://github.com/jonybueno.png" alt="Foto de Perfil">
+      </div>
+    </header>
+
+    <main>
+      <section class="header-agenda">
+        <div>
+          <h2>Sua agenda</h2>
+          <p>Aqui você pode ver todos os clientes e serviços agendados para hoje.</p>
+        </div>
+        <div class="date-selector">
+          <input type="date" id="date" name="date">
+        </div>
+      </section>
+
+      <section class="schedules">
+        
+        <div class="period">
+          <div class="period-header">
+            <img src="./src/assets/icons/morning.svg" alt="Sol">
+            <h3>Manhã</h3>
+            <span>09h-12h</span>
+          </div>
+          <ul id="period-morning" class="schedules-list">
+            </ul>
+        </div>
+
+        <div class="period">
+          <div class="period-header">
+            <img src="./src/assets/icons/afternoon.svg" alt="Nuvem sol">
+            <h3>Tarde</h3>
+            <span>13h-18h</span>
+          </div>
+          <ul id="period-afternoon" class="schedules-list"></ul>
+        </div>
+
+        <div class="period">
+          <div class="period-header">
+            <img src="./src/assets/icons/night.svg" alt="Lua">
+            <h3>Noite</h3>
+            <span>19h-21h</span>
+          </div>
+          <ul id="period-night" class="schedules-list"></ul>
+        </div>
+
+      </section>
+
+      <button id="new-schedule-btn" class="btn-floating">
+        Novo agendamento
+      </button>
+    </main>
+
+    <div id="modal-wrapper" class="modal-wrapper hidden">
+      <div class="modal">
+        <div class="modal-header">
+          <h2>Agende um atendimento</h2>
+          <button id="close-modal">X</button>
+        </div>
+        <p>Preencha os dados do cliente para realizar o agendamento.</p>
+        
+        <form id="form-schedule">
+          <div class="input-wrapper">
+            <label for="tutor">Nome do tutor</label>
+            <input type="text" id="tutor" name="tutor" placeholder="Helena Souza" required>
+          </div>
+
+          <div class="input-wrapper">
+            <label for="pet">Nome do pet</label>
+            <input type="text" id="pet" name="pet" placeholder="Cheddar" required>
+          </div>
+
+          <div class="input-wrapper">
+            <label for="phone">Telefone</label>
+            <input type="tel" id="phone" name="phone" placeholder="(00) 0 0000-0000" required>
+          </div>
+
+          <div class="input-wrapper">
+            <label for="service">Descrição do serviço</label>
+            <textarea id="service" name="service" placeholder="Banho e tosa" required></textarea>
+          </div>
+
+          <div class="row">
+            <div class="input-wrapper">
+              <label for="schedule-date">Data</label>
+              <input type="date" id="schedule-date" name="schedule-date" required>
+            </div>
+            
+            <div class="input-wrapper">
+              <label for="schedule-time">Hora</label>
+              <select id="schedule-time" name="schedule-time" required>
+                <option value="">Selecionar</option>
+                <option value="09:00">09:00</option>
+                <option value="10:00">10:00</option>
+                <option value="13:00">13:00</option>
+                <option value="14:00">14:00</option>
+                <option value="19:00">19:00</option>
+                </select>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primary">Agendar</button>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
