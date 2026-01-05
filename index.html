@@ -4,18 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Mundo Pet - Agendamento</title>
+    
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@700&display=swap" rel="stylesheet">
   </head>
   <body>
+    
     <header>
       <div class="logo">
         <img src="./src/assets/icons/logo.svg" alt="Logo Mundo Pet">
-        <h1>Mundo Pet</h1>
-      </div>
-      <div class="profile">
-        <img src="https://github.com/jonybueno.png" alt="Foto de Perfil">
       </div>
     </header>
 
@@ -34,9 +32,11 @@
         
         <div class="period">
           <div class="period-header">
-            <img src="./src/assets/icons/morning.svg" alt="Sol">
-            <h3>Manhã</h3>
-            <span>09h-12h</span>
+            <div>
+              <img src="./src/assets/icons/morning.svg" alt="Ícone Manhã">
+              <h3>Manhã</h3>
+            </div>
+            <span><strong>09h-12h</strong></span>
           </div>
           <ul id="period-morning" class="schedules-list">
             </ul>
@@ -44,18 +44,22 @@
 
         <div class="period">
           <div class="period-header">
-            <img src="./src/assets/icons/afternoon.svg" alt="Nuvem sol">
-            <h3>Tarde</h3>
-            <span>13h-18h</span>
+            <div>
+              <img src="./src/assets/icons/afternoon.svg" alt="Ícone Tarde">
+              <h3>Tarde</h3>
+            </div>
+            <span><strong>13h-18h</strong></span>
           </div>
           <ul id="period-afternoon" class="schedules-list"></ul>
         </div>
 
         <div class="period">
           <div class="period-header">
-            <img src="./src/assets/icons/night.svg" alt="Lua">
-            <h3>Noite</h3>
-            <span>19h-21h</span>
+            <div>
+              <img src="./src/assets/icons/night.svg" alt="Ícone Noite">
+              <h3>Noite</h3>
+            </div>
+            <span><strong>19h-21h</strong></span>
           </div>
           <ul id="period-night" class="schedules-list"></ul>
         </div>
@@ -68,50 +72,70 @@
     </main>
 
     <div id="modal-wrapper" class="modal-wrapper hidden">
+      
+      <div class="logo-overlay">
+        <img src="./src/assets/icons/logo.svg" alt="Logo Mundo Pet">
+      </div>
+      
       <div class="modal">
+        
         <div class="modal-header">
           <h2>Agende um atendimento</h2>
-          <button id="close-modal">X</button>
+          <button id="close-modal" class="close-modal-btn">
+            &times; 
+          </button>
         </div>
+        
         <p>Preencha os dados do cliente para realizar o agendamento.</p>
         
         <form id="form-schedule">
+          
           <div class="input-wrapper">
             <label for="tutor">Nome do tutor</label>
-            <input type="text" id="tutor" name="tutor" placeholder="Helena Souza" required>
+            <div class="input-with-icon">
+              <img src="./src/assets/icons/User--Streamline-Solar.svg" alt="Ícone usuário">
+              <input type="text" id="tutor" name="tutor" placeholder="Helena Souza" required>
+            </div>
           </div>
 
           <div class="input-wrapper">
             <label for="pet">Nome do pet</label>
-            <input type="text" id="pet" name="pet" placeholder="Cheddar" required>
+            <div class="input-with-icon">
+              <img src="./src/assets/icons/Pet-Paw--Streamline-Core.svg" alt="Ícone pet">
+              <input type="text" id="pet" name="pet" placeholder="Cheddar" required>
+            </div>
           </div>
 
           <div class="input-wrapper">
             <label for="phone">Telefone</label>
-            <input type="tel" id="phone" name="phone" placeholder="(00) 0 0000-0000" required>
+            <div class="input-with-icon">
+              <img src="./src/assets/icons/Phone--Streamline-Solar.svg" alt="Ícone telefone">
+              <input type="tel" id="phone" name="phone" placeholder="(00) 0 0000-0000" required>
+            </div>
           </div>
 
           <div class="input-wrapper">
             <label for="service">Descrição do serviço</label>
-            <textarea id="service" name="service" placeholder="Banho e tosa" required></textarea>
+            <textarea id="service" name="service" placeholder="Banho e tosa" rows="3" required></textarea>
           </div>
 
-          <div class="row">
+          <div class="row-time">
             <div class="input-wrapper">
               <label for="schedule-date">Data</label>
-              <input type="date" id="schedule-date" name="schedule-date" required>
+              <div class="input-with-icon">
+                <img src="./src/assets/icons/Calendar-Minimalistic--Streamline-Solar.svg" alt="Ícone calendário">
+                <input type="date" id="schedule-date" name="schedule-date" required>
+              </div>
             </div>
             
             <div class="input-wrapper">
               <label for="schedule-time">Hora</label>
-              <select id="schedule-time" name="schedule-time" required>
-                <option value="">Selecionar</option>
-                <option value="09:00">09:00</option>
-                <option value="10:00">10:00</option>
-                <option value="13:00">13:00</option>
-                <option value="14:00">14:00</option>
-                <option value="19:00">19:00</option>
+              <div class="input-with-icon">
+                <img src="./src/assets/icons/Clock-Circle--Streamline-Solar.svg" alt="Ícone relógio">
+                <select id="schedule-time" name="schedule-time" required>
+                  <option value="" disabled selected>Selecionar horário</option>
                 </select>
+              </div>
             </div>
           </div>
 
@@ -119,5 +143,6 @@
         </form>
       </div>
     </div>
+
   </body>
 </html>

@@ -1,7 +1,8 @@
-/* modal.css */
+/* src/styles/modal.css */
 .modal-wrapper {
   position: fixed;
-  inset: 0; /* topo, direita, baixo, esquerda = 0 */
+  inset: 0;
+  /* CORREÇÃO: Fundo preto com 70% de transparência para ver a tela atrás */
   background: rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(4px);
   display: flex;
@@ -13,7 +14,6 @@
   transition: all 0.3s ease-out;
 }
 
-/* Classe utilitária para esconder o modal via JS */
 .modal-wrapper.hidden {
   opacity: 0;
   visibility: hidden;
@@ -36,6 +36,7 @@
   transform: translateY(20px);
 }
 
+/* ... (Estilos do modal-header e close-modal-btn permanecem iguais) ... */
 .modal-header {
   display: flex;
   justify-content: space-between;
@@ -53,6 +54,7 @@
   color: var(--content-secondary);
   font-size: 1.5rem;
   line-height: 1;
+  cursor: pointer;
 }
 
 .close-modal-btn:hover {
@@ -62,9 +64,10 @@
 .modal > p {
   margin-bottom: 2rem;
   font-size: 0.875rem;
+  color: var(--content-secondary);
 }
 
-/* Formulário dentro do Modal */
+/* ESTILOS DO FORMULÁRIO */
 #form-schedule {
   display: flex;
   flex-direction: column;
@@ -83,15 +86,56 @@
   color: var(--content-primary);
 }
 
+/* NOVO: Estilo para o container do input com ícone */
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* NOVO: Posiciona o ícone dentro do input */
+.input-with-icon img {
+  position: absolute;
+  left: 1rem;
+  width: 20px;
+  height: 20px;
+  pointer-events: none; /* O clique passa pelo ícone e vai para o input */
+}
+
+/* NOVO: Dá um espaçamento interno no input para o texto não ficar em cima do ícone */
+.input-with-icon input,
+.input-with-icon select {
+  padding-left: 3rem;
+}
+
 /* Grid de Data e Hora lado a lado */
 .row-time {
   display: grid;
-  grid-template-columns: 2fr 1fr; /* Data maior, Hora menor */
+  grid-template-columns: 2fr 1fr; /* Data ocupa 2 partes, Hora ocupa 1 parte */
   gap: 1rem;
 }
 
-/* Ajustes no botão dentro do modal */
 .modal .btn-primary {
   margin-top: 1rem;
-  padding: 1rem;
+}
+
+/* Logo Flutuante sobre o Modal */
+.logo-overlay {
+  position: absolute; /* Permite mover livremente dentro da tela escura */
+  top: 1.25rem;       /* Mesma altura do header original */
+  left: 2rem;         /* Mesma margem do header original */
+  z-index: 10;        /* Garante que fique acima do fundo preto */
+  pointer-events: none; /* O clique passa através dele (opcional) */
+}
+
+.logo-overlay img {
+  height: 32px;       /* Mesmo tamanho do original */
+  width: auto;
+}
+
+/* Ajuste Responsivo (Se no celular a margem for menor) */
+@media (max-width: 768px) {
+  .logo-overlay {
+    left: 1.5rem; /* Ajuste se o header mobile tiver padding diferente */
+  }
 }

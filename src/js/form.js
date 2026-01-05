@@ -4,38 +4,96 @@ import dayjs from "dayjs"
 
 // Elementos do DOM
 const form = document.getElementById("form-schedule")
-const dateInput = document.getElementById("date") // Input de data do cabeçalho (filtro)
+const dateInput = document.getElementById("date") // Filtro principal
 const modalWrapper = document.getElementById("modal-wrapper")
 const openModalBtn = document.getElementById("new-schedule-btn")
 const closeModalBtn = document.getElementById("close-modal")
 
 // Elementos do Formulário do Modal
 const inputDate = document.getElementById("schedule-date")
-const inputTime = document.getElementById("schedule-time")
+const inputTime = document.getElementById("schedule-time") // O Select de horas
 
 // Define data atual como padrão
 const today = dayjs().format("YYYY-MM-DD")
 
-// Inicia os inputs de data com o dia de hoje
+// Configurações iniciais dos inputs
 dateInput.value = today
 dateInput.min = today
 inputDate.value = today
 inputDate.min = today
 
+// Horários de funcionamento (09h às 20h)
+// Você pode adicionar ou remover horas aqui
+const openingHours = [
+  "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", 
+  "15:00", "16:00", "17:00", "18:00", "19:00", "20:00"
+]
+
 // --- Funções Auxiliares ---
 
-// Carrega os dados da API e atualiza a tela
+// Carrega os agendamentos na tela principal
 async function loadSchedules() {
   const schedules = await api.fetchSchedules()
   renderSchedules({ schedules, selectedDate: dateInput.value })
-  return schedules // Retorna para usarmos na validação
 }
 
-// Abre/Fecha Modal
-openModalBtn.onclick = () => modalWrapper.classList.remove("hidden")
+// Lógica Inteligente de Horários Disponíveis
+async function loadAvailableHours() {
+  // 1. Busca todos os agendamentos existentes
+  const schedules = await api.fetchSchedules()
+  
+  // 2. Pega a data selecionada no modal
+  const selectedDate = inputDate.value
+  
+  // 3. Descobre quais horários JÁ estão ocupados nesse dia
+  const busyHours = schedules
+    .filter((schedule) => schedule.date === selectedDate)
+    .map((schedule) => schedule.time)
+
+  // 4. Verifica se o dia selecionado é HOJE
+  const isToday = dayjs(selectedDate).isSame(dayjs(), 'day')
+  const currentHour = dayjs().hour()
+
+  // 5. Limpa o select atual
+  inputTime.innerHTML = '<option value="" disabled selected>Selecionar horário</option>'
+
+  // 6. Filtra e renderiza as opções
+  openingHours.forEach((hour) => {
+    const [hourInt] = hour.split(":").map(Number) // Pega apenas a hora (ex: "09" vira 9)
+
+    // Regra A: Se for hoje, o horário deve ser MAIOR que a hora atual
+    const isPast = isToday && hourInt <= currentHour
+    
+    // Regra B: O horário não pode estar na lista de ocupados
+    const isBusy = busyHours.includes(hour)
+
+    // Se NÃO for passado e NÃO estiver ocupado, adiciona a opção
+    if (!isPast && !isBusy) {
+      const option = document.createElement("option")
+      option.value = hour
+      option.textContent = hour
+      inputTime.appendChild(option)
+    }
+  })
+}
+
+// --- Eventos ---
+
+// Ao abrir o modal, carrega as horas disponíveis
+openModalBtn.onclick = () => {
+  loadAvailableHours()
+  modalWrapper.classList.remove("hidden")
+}
+
 closeModalBtn.onclick = () => modalWrapper.classList.add("hidden")
 
-// Ao mudar a data no filtro principal, recarrega a lista
+// Ao mudar a data DENTRO do modal, recalcula as horas
+inputDate.onchange = () => {
+  inputTime.value = "" // Reseta a seleção anterior
+  loadAvailableHours()
+}
+
+// Ao mudar a data no FILTRO principal, recarrega a lista
 dateInput.onchange = () => loadSchedules()
 
 // --- Submit do Formulário ---
@@ -43,59 +101,38 @@ dateInput.onchange = () => loadSchedules()
 form.onsubmit = async (event) => {
   event.preventDefault()
 
-  // 1. Captura os dados do formulário
   const formData = new FormData(form)
   
   const newSchedule = {
-    id: new Date().getTime().toString(), // Gera um ID único baseado no tempo
+    id: new Date().getTime().toString(),
     tutor: formData.get("tutor"),
     pet: formData.get("pet"),
     phone: formData.get("phone"),
     service: formData.get("service"),
     date: formData.get("schedule-date"),
     time: formData.get("schedule-time"),
+    created_at: new Date().toISOString(),
   }
 
-  // 2. Validação de Conflito de Horário
-  // Busca a lista atualizada para comparar
-  const currentSchedules = await api.fetchSchedules()
-  
-  const hasConflict = currentSchedules.some((schedule) => {
-    return (
-      schedule.date === newSchedule.date && 
-      schedule.time === newSchedule.time
-    )
-  })
-
-  if (hasConflict) {
-    alert("⚠️ Já existe um agendamento para este dia e horário! Por favor, escolha outro.")
-    return // Para a execução aqui
-  }
-
-  // 3. Se passou na validação, salva na API
+  // Criar Agendamento
   await api.createSchedule(newSchedule)
 
-  // 4. Limpeza e Atualização
-  form.reset() // Limpa os campos
+  // Feedback e Limpeza
+  form.reset()
+  inputDate.value = today // Volta a data para hoje
+  modalWrapper.classList.add("hidden")
   
-  // Restaura a data do formulário para hoje (opcional)
-  inputDate.value = today 
-  
-  modalWrapper.classList.add("hidden") // Fecha modal
-  
-  // Se o agendamento foi feito para a data que o usuário está vendo agora, recarrega
+  // Recarrega a agenda principal se estivermos vendo a mesma data
   if (dateInput.value === newSchedule.date) {
     await loadSchedules()
   } else {
-    // Se agendou para outro dia, pergunta se quer ir para lá
-    if(confirm("Agendamento criado! Deseja visualizar a data do agendamento?")){
-        dateInput.value = newSchedule.date
-        loadSchedules()
-    }
+    // Opcional: muda o filtro para a data do novo agendamento
+    dateInput.value = newSchedule.date
+    await loadSchedules()
   }
 }
 
-// Máscara simples para Telefone (UX extra)
+// Máscara de Telefone
 const phoneInput = document.getElementById("phone")
 phoneInput.oninput = (e) => {
   let value = e.target.value.replace(/\D/g, "")
@@ -104,5 +141,4 @@ phoneInput.oninput = (e) => {
   e.target.value = value
 }
 
-// Exporta o load para usar no main
 export { loadSchedules }

@@ -3,36 +3,21 @@ header {
   background-color: var(--bg-secondary);
   padding: 1.25rem 2rem;
   display: flex;
-  justify-content: space-between;
   align-items: center;
+  /* Removemos o space-between pois agora só tem um item */
+  justify-content: flex-start; 
   border-bottom: 1px solid var(--border-primary);
 }
 
 header .logo {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-}
-
-header .logo h1 {
-  font-size: 1.5rem;
 }
 
 header .logo img {
-  width: 32px;
-  height: 32px;
+  /* Ajuste o tamanho conforme necessário. 
+     Se o SVG tiver texto embutido, aumente a largura ou deixe auto */
+  height: 32px; 
+  width: auto; 
 }
 
-header .profile {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-header .profile img {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 2px solid var(--border-primary);
-  object-fit: cover;
-}
