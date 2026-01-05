@@ -1,0 +1,5 @@
+/* index.css - Ponto de entrada dos estilos */
+@import "./global.css";
+@import "./header.css";
+@import "./schedule.css";
+@import "./modal.css";

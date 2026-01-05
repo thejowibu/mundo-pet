@@ -1,0 +1,99 @@
+/* global.css - Variáveis e elementos base */
+:root {
+  /* Cores extraídas do Figma/Prints */
+  --bg-primary: #151515;
+  --bg-secondary: #1E1E1E;
+  --bg-tertiary: #23242C;
+  
+  --content-brand: #9282FA;       /* Roxo principal */
+  --content-primary: #FFFFFF;     /* Texto branco */
+  --content-secondary: #98959D;   /* Texto cinza */
+  
+  --border-primary: #3E3C41;
+  --border-brand: #9282FA;
+  
+  --red-danger: #D93025;          /* Para remover item */
+
+  /* Fontes */
+  --font-title: 'Inter Tight', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--content-primary);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* Utilitários de Texto */
+h1, h2, h3 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--content-primary);
+}
+
+p {
+  color: var(--content-secondary);
+}
+
+/* Estilos Globais de Input (usados no Form e no Header) */
+input, select, textarea {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-primary);
+  color: var(--content-primary);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--border-brand);
+}
+
+/* Remove estilo padrão do ícone de data para ficar dark */
+::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+}
+
+/* Estilos Globais de Botões */
+button {
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+button:hover {
+  filter: brightness(0.9);
+}
+
+.btn-primary {
+  background-color: var(--content-brand);
+  color: #fff;
+  border: none;
+  padding: 0.875rem;
+  border-radius: 8px;
+  font-weight: 600;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--content-secondary);
+  border: 1px solid var(--border-primary);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}

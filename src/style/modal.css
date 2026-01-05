@@ -1,0 +1,97 @@
+/* modal.css */
+.modal-wrapper {
+  position: fixed;
+  inset: 0; /* topo, direita, baixo, esquerda = 0 */
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 1;
+  visibility: visible;
+  transition: all 0.3s ease-out;
+}
+
+/* Classe utilitária para esconder o modal via JS */
+.modal-wrapper.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.modal {
+  background-color: var(--bg-secondary);
+  width: 100%;
+  max-width: 500px;
+  padding: 2.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-primary);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  transform: translateY(0);
+  transition: transform 0.3s ease-out;
+}
+
+.modal-wrapper.hidden .modal {
+  transform: translateY(20px);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.modal-header h2 {
+  font-size: 1.5rem;
+}
+
+.close-modal-btn {
+  background: transparent;
+  border: none;
+  color: var(--content-secondary);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.close-modal-btn:hover {
+  color: var(--content-primary);
+}
+
+.modal > p {
+  margin-bottom: 2rem;
+  font-size: 0.875rem;
+}
+
+/* Formulário dentro do Modal */
+#form-schedule {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.input-wrapper label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--content-primary);
+}
+
+/* Grid de Data e Hora lado a lado */
+.row-time {
+  display: grid;
+  grid-template-columns: 2fr 1fr; /* Data maior, Hora menor */
+  gap: 1rem;
+}
+
+/* Ajustes no botão dentro do modal */
+.modal .btn-primary {
+  margin-top: 1rem;
+  padding: 1rem;
+}

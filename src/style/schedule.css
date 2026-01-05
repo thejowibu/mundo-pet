@@ -1,0 +1,172 @@
+/* schedule.css */
+main {
+  max-width: 1024px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+  position: relative; /* Para posicionar o botão flutuante em relação a tela se precisar */
+}
+
+/* Cabeçalho da Agenda (Título e Data) */
+.header-agenda {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header-agenda h2 {
+  font-size: 2rem;
+  margin-bottom: 0.25rem;
+}
+
+.date-selector {
+  min-width: 200px;
+}
+
+/* Container das Listas (Manhã, Tarde, Noite) */
+.schedules {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.period {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  padding: 1.5rem;
+}
+
+.period-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-primary);
+  margin-bottom: 1rem;
+}
+
+.period-header div {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.period-header h3 {
+  font-size: 1.125rem;
+}
+
+.period-header span {
+  font-size: 0.875rem;
+  color: var(--content-secondary);
+  font-weight: 500;
+}
+
+/* Lista de Itens Agendados */
+.schedules-list {
+  list-style: none;
+}
+
+.schedules-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.schedules-list li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.schedules-list strong {
+  color: var(--content-primary);
+  margin-right: 0.5rem;
+}
+
+.item-info {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.item-pet {
+  color: var(--content-primary);
+  font-weight: 600;
+}
+
+.item-client {
+  color: var(--content-secondary);
+  font-weight: 400;
+}
+
+.item-service {
+  color: var(--content-secondary);
+  font-size: 0.875rem;
+  margin-right: auto; /* Empurra o botão de remover para a direita */
+  padding-left: 1rem;
+}
+
+.remove-btn {
+  color: var(--red-danger);
+  font-size: 0.875rem;
+  font-weight: 500;
+  background: none;
+  border: none;
+  opacity: 0.8;
+}
+
+.remove-btn:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+/* Botão Flutuante (Novo Agendamento) */
+.btn-floating {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background-color: var(--content-brand);
+  color: #fff;
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-family: var(--font-title);
+  box-shadow: 0 8px 24px rgba(146, 130, 250, 0.25);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  z-index: 10;
+}
+
+.btn-floating:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(146, 130, 250, 0.4);
+}
+
+/* Responsividade Básica */
+@media (max-width: 768px) {
+  .header-agenda {
+    flex-direction: column;
+  }
+  
+  .date-selector {
+    width: 100%;
+  }
+
+  .schedules-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  
+  .item-service {
+    padding-left: 0;
+  }
+  
+  .remove-btn {
+    align-self: flex-end;
+  }
+}
